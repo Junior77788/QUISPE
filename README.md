@@ -48,3 +48,34 @@ Abrir `index.html` en cualquier navegador web.
 
 ## 👤 Autor
 **Quispe** — Ingeniería Web
+
+
+## 📌 Descripción del Proyecto
+
+Este proyecto fue desarrollado como parte del curso de **Ingeniería Web**.
+Contiene ejercicios básicos de programación implementados en múltiples lenguajes:
+PHP, HTML, Python y Java.
+
+## 🧮 Algoritmos Implementados
+
+- **Multiplicación**: Recibe dos números y retorna su producto.
+- **Suma de Cuadrados**: Calcula 1² + 2² + 3² + 4² + 5² = 55
+- **Factorial**: Calcula el factorial de cualquier número entero positivo. Ejemplo: 6! = 720
+
+## 🛠️ Tecnologías Usadas
+
+- PHP 8+
+- HTML5 + JavaScript
+- Python 3
+- Java JDK 17+
+- Git & GitHub
+
+## 📅 Fecha de entrega
+
+Marzo 2026 — Ciclo académico 2026-I
+
+## 🏫 Universidad
+
+Ingeniería de Sistemas — Laboratorio de Ingeniería Web  
+
+
