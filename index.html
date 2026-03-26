@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proyecto Quispe - Ingeniería Web</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+            min-height: 100vh;
+            color: #eee;
+            padding: 30px 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            color: #e94560;
+            text-shadow: 0 0 20px rgba(233, 69, 96, 0.5);
+        }
+
+        header p {
+            color: #a8b2d8;
+            margin-top: 8px;
+            font-size: 1rem;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(233, 69, 96, 0.3);
+            border-radius: 16px;
+            padding: 28px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(233, 69, 96, 0.2);
+        }
+
+        .card h2 {
+            color: #e94560;
+            font-size: 1.2rem;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card .icon {
+            font-size: 1.5rem;
+        }
+
+        .card p {
+            color: #a8b2d8;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        input[type="number"] {
+            padding: 10px 14px;
+            border-radius: 8px;
+            border: 1px solid rgba(233, 69, 96, 0.4);
+            background: rgba(255,255,255,0.07);
+            color: #fff;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border 0.2s;
+        }
+
+        input[type="number"]:focus {
+            border-color: #e94560;
+        }
+
+        button {
+            background: #e94560;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: 600;
+            transition: background 0.2s, transform 0.1s;
+            width: 100%;
+        }
+
+        button:hover {
+            background: #c73652;
+            transform: scale(1.02);
+        }
+
+        .resultado {
+            margin-top: 14px;
+            padding: 12px 16px;
+            background: rgba(233, 69, 96, 0.1);
+            border-left: 3px solid #e94560;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            color: #fff;
+            display: none;
+        }
+
+        .lenguajes {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .badge {
+            background: rgba(233, 69, 96, 0.15);
+            border: 1px solid rgba(233, 69, 96, 0.4);
+            color: #e94560;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            color: #555;
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎓 Proyecto Quispe</h1>
+            <p>Laboratorio de Ingeniería Web — Parte 01</p>
+            <div class="lenguajes">
+                <span class="badge">PHP</span>
+                <span class="badge">HTML</span>
+                <span class="badge">Python</span>
+                <span class="badge">Java</span>
+            </div>
+        </header>
+
+        <div class="cards">
+
+            <!-- Multiplicación -->
+            <div class="card">
+                <h2><span class="icon">✖️</span> Multiplicación</h2>
+                <p>Calcula el producto de dos números ingresados.</p>
+                <div class="input-group">
+                    <input type="number" id="mult-a" placeholder="Número A" value="7">
+                    <input type="number" id="mult-b" placeholder="Número B" value="8">
+                </div>
+                <button onclick="calcularMultiplicacion()">Calcular</button>
+                <div class="resultado" id="res-mult"></div>
+            </div>
+
+            <!-- Suma de Cuadrados -->
+            <div class="card">
+                <h2><span class="icon">²</span> Suma de Cuadrados</h2>
+                <p>Calcula la suma de cuadrados: 1² + 2² + ... + N² (N = 5 por defecto).</p>
+                <div class="input-group">
+                    <input type="number" id="sc-n" placeholder="Valor de N" value="5" min="1">
+                </div>
+                <button onclick="calcularSumaCuadrados()">Calcular</button>
+                <div class="resultado" id="res-sc"></div>
+            </div>
+
+            <!-- Factorial -->
+            <div class="card">
+                <h2><span class="icon">❗</span> Factorial</h2>
+                <p>Calcula el factorial de un número entero positivo.</p>
+                <div class="input-group">
+                    <input type="number" id="fact-n" placeholder="Número" value="6" min="0">
+                </div>
+                <button onclick="calcularFactorial()">Calcular</button>
+                <div class="resultado" id="res-fact"></div>
+            </div>
+
+        </div>
+
+        <footer>
+            <p>Proyecto Quispe &copy; 2025 — Ingeniería Web</p>
+        </footer>
+    </div>
+
+    <script>
+        function mostrar(id, texto) {
+            const el = document.getElementById(id);
+            el.style.display = 'block';
+            el.innerHTML = texto;
+        }
+
+        function calcularMultiplicacion() {
+            const a = parseFloat(document.getElementById('mult-a').value);
+            const b = parseFloat(document.getElementById('mult-b').value);
+            if (isNaN(a) || isNaN(b)) return mostrar('res-mult', '⚠️ Ingresa dos números válidos.');
+            const r = a * b;
+            mostrar('res-mult', `<strong>${a} × ${b} = ${r}</strong>`);
+        }
+
+        function calcularSumaCuadrados() {
+            const n = parseInt(document.getElementById('sc-n').value);
+            if (isNaN(n) || n < 1) return mostrar('res-sc', '⚠️ Ingresa un valor N mayor a 0.');
+            let suma = 0;
+            let detalle = '';
+            for (let i = 1; i <= n; i++) {
+                suma += i * i;
+                detalle += `${i}²`;
+                if (i < n) detalle += ' + ';
+            }
+            mostrar('res-sc', `${detalle} = <strong>${suma}</strong>`);
+        }
+
+        function calcularFactorial() {
+            const n = parseInt(document.getElementById('fact-n').value);
+            if (isNaN(n) || n < 0) return mostrar('res-fact', '⚠️ Ingresa un número entero positivo.');
+            let resultado = 1;
+            let detalle = '';
+            for (let i = 1; i <= n; i++) {
+                resultado *= i;
+                detalle += i;
+                if (i < n) detalle += ' × ';
+            }
+            if (n === 0) detalle = '0';
+            mostrar('res-fact', `${detalle} = <strong>${resultado}</strong><br>${n}! = <strong>${resultado}</strong>`);
+        }
+    </script>
+</body>
+</html>
